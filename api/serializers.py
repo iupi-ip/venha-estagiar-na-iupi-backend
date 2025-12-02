@@ -4,11 +4,14 @@ from .models import Transaction
 class TransactionSerializer(serializers.ModelSerializer):
     """
     Serializer for Transaction model.
+    
+    The user field is read-only and automatically set to the authenticated user.
     """
     
     class Meta:
         model = Transaction
-        fields = '__all__'
+        fields = ['id', 'description', 'amount', 'type', 'date', 'user']
+        read_only_fields = ['user']
     
     def validate_amount(self, value):
         """
